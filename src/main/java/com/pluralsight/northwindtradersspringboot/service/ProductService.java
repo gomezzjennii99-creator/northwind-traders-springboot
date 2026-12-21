@@ -22,8 +22,28 @@ public class ProductService {
     }
     public Optional<Product> getProductById(Long id){
         return productRepository.findById(id);
+
     }
 
+    public Product createProduct(Product product){
+        return productRepository.save(product);
+    }
+    public Product updateProduct(Long id, Product product){
+        //get the product we are tyring to update from the DB or say we couldnt find it
+        Product existingProduct = productRepository.findById(id)
+                .orElseThrow(()-> new RuntimeException("Product not found"));
+
+        existingProduct.setName(product.getName());
+        existingProduct.setCategory(product.getCategory());
+        existingProduct.setPrice(product.getPrice());
+
+        //save the existing product with the updates
+        return productRepository.save(existingProduct);
+    }
+
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
+    }
 
 
 
